@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Knowledge Representation in AI Using Predicate Logic</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🧠 Knowledge Representation AI</h1>
+            <p class="subtitle">Predicate Logic Question Answering System</p>
+        </header>
+
+        <div class="main-content">
+            <!-- Knowledge Base Section -->
+            <section class="kb-section">
+                <h2>📚 Load Knowledge Base</h2>
+                <textarea id="kb-text" placeholder="Enter facts and rules here...
+Example:
+prime(2).
+prime(3).
+prime(5).
+prime(7).
+even(2).
+even(4).
+father(john, mary).
+parent(X,Y) :- father(X,Y)."></textarea>
+                <button onclick="loadKB()" class="btn btn-primary">Load Knowledge Base</button>
+                <div id="kb-status" class="status"></div>
+            </section>
+
+            <!-- Question Answering Section -->
+            <section class="qa-section">
+                <h2>❓ Ask Questions</h2>
+                <div class="input-group">
+                    <input type="text" id="question" placeholder="Ask a question (e.g., 'Is 7 prime?', 'What is the sum of 5 and 3?')" />
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="use-llm" />
+                        Use AI (Gemini)
+                    </label>
+                </div>
+                <button onclick="askQuestion()" class="btn btn-success">Ask Question</button>
+                
+                <!-- Answer Display -->
+                <div id="answer-section" class="answer-section" style="display: none;">
+                    <h3>💡 Answer</h3>
+                    <div id="answer-content"></div>
+                </div>
+            </section>
+
+            <!-- Examples Section -->
+            <section class="examples-section">
+                <h2>📖 Example Questions</h2>
+                <div class="examples-grid">
+                    <button onclick="setQuestion('Is 7 prime?')" class="example-btn">Is 7 prime?</button>
+                    <button onclick="setQuestion('What is the sum of 5 and 3?')" class="example-btn">Sum of 5 and 3?</button>
+                    <button onclick="setQuestion('Is 10 greater than 5?')" class="example-btn">10 > 5?</button>
+                    <button onclick="setQuestion('Is 8 even?')" class="example-btn">Is 8 even?</button>
+                    <button onclick="setQuestion('prime(7)')" class="example-btn">prime(7)</button>
+                    <button onclick="setQuestion('sum(X,5,3)')" class="example-btn">sum(X,5,3)</button>
+                </div>
+            </section>
+
+            <!-- View KB Section -->
+            <section class="view-kb-section">
+                <h2>👁️ Current Knowledge Base</h2>
+                <button onclick="viewKB()" class="btn btn-secondary">View KB</button>
+                <div id="kb-display" class="kb-display"></div>
+            </section>
+        </div>
+
+        <footer>
+            <p>Capstone Project: Knowledge Representation in AI Using Predicate Logic</p>
+        </footer>
+    </div>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,62 @@
+# Mathematical Facts and Rules for Discrete Math
+
+# Prime numbers (facts)
+prime(2).
+prime(3).
+prime(5).
+prime(7).
+prime(11).
+prime(13).
+
+# Even/Odd classification
+natural(0).
+natural(1).
+natural(2).
+natural(3).
+natural(4).
+natural(5).
+natural(6).
+natural(7).
+natural(8).
+natural(9).
+natural(10).
+
+# Divisibility rules
+# N is composite if it has a divisor other than 1 and itself
+composite(N) :- divisible(N, D), greater(D, 1), less(D, N).
+
+# Perfect square rule
+perfect_square(N) :- product(N, X, X).
+
+# Fibonacci sequence (facts)
+fib(0, 0).
+fib(1, 1).
+fib(2, 1).
+fib(3, 2).
+fib(4, 3).
+fib(5, 5).
+fib(6, 8).
+fib(7, 13).
+
+# Mathematical relations
+positive(N) :- greater(N, 0).
+negative(N) :- less(N, 0).
+
+# Set theory examples
+element(1, set_a).
+element(2, set_a).
+element(3, set_a).
+element(2, set_b).
+element(3, set_b).
+element(4, set_b).
+
+# Element in intersection if in both sets
+in_intersection(X, A, B) :- element(X, A), element(X, B).
+
+# Logic propositions
+true(proposition_a).
+false(proposition_b).
+
+# Implication: A implies B
+implies(A, B) :- false(A).
+implies(A, B) :- true(A), true(B).

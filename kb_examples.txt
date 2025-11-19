@@ -1,0 +1,15 @@
+# Facts
+father(john, mary).
+mother(sophia, mary).
+parent(mary, david).
+male(john).
+female(mary).
+female(sophia).
+
+# Rules
+parent(X,Y) :- father(X,Y).
+parent(X,Y) :- mother(X,Y).
+grandparent(X,Z) :- parent(X,Y), parent(Y,Z).
+ancestor(X,Z) :- parent(X,Z).
+ancestor(X,Z) :- parent(X,Y), ancestor(Y,Z).
+
